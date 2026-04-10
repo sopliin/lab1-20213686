@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.com">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+<form class="row g-3" method="post">
+    <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Nombre del cliente</label>
+        <input type="text" class="form-control" id="exampleFormControlInput1">
+    </div>
+    <select class="form-select" aria-label="Default select example">
+        <option value="1" selected>PARA_LLEVAR</option>
+        <option value="2">COMER_AQUI</option>
+    </select>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary mb-3">Crear Pedido</button>
+        <button type="button" class="btn btn-secondary">Ir al historial</button>
+    </div>
+</form>
+
+<h3>Menu disponible</h3>
+<p>Debe seleccionar almenos un plato.</p>
+<table>
+    <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Tipo</th>
+        <th>Preparación</th>
+    </tr>
+    <tr th:each="dish : ${listaDishes}">
+        <td th:text="${dish.nombre}"></td>
+        <td th:text="${dish.precio}"></td>
+        <td th:text="${dish.tipo}"></td>
+        <td th:text="${dish.preparacion}"></td>
+    </tr>
+</table>
+
+
+</body>
+</html>
